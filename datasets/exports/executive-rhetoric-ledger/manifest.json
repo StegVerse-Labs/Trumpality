@@ -6,9 +6,9 @@
     "may_promote": false,
     "requires_ledger_review": true
   },
-  "generated_at": "2026-11-27T08:05:47.036054Z",
+  "generated_at": "2026-12-01T08:06:44.922923Z",
   "manifest_version": "1.0.0",
-  "producer_commit": "9d9cb02d6d8833b1451a94d08e097b429d98ca5f",
+  "producer_commit": "4184746d62efe7240e418bf6465f24a9edec2afa",
   "producer_repository": "StegVerse-Labs/Trumpality",
   "records": [
     {
@@ -225,6 +225,19 @@
         "may_promote": false
       },
       "corrects": [],
+      "ingestion_id": "TRUMPALITY-2ac7eee3b5f59d124d7e",
+      "path": "datasets/exports/executive-rhetoric-ledger/TRUMPALITY-2ac7eee3b5f59d124d7e.json",
+      "producer_commit": "4184746d62efe7240e418bf6465f24a9edec2afa",
+      "record_updated_at": "2026-12-01T08:06:44.879724+00:00",
+      "sha256": "dceee9cd79d0ddcc78f277cc3faaf9905d1b01bcc41d84168ca3cd4dbabebec8",
+      "supersedes": []
+    },
+    {
+      "authority": {
+        "candidate_only": true,
+        "may_promote": false
+      },
+      "corrects": [],
       "ingestion_id": "TRUMPALITY-2fed6a41932a01ae405e",
       "path": "datasets/exports/executive-rhetoric-ledger/TRUMPALITY-2fed6a41932a01ae405e.json",
       "producer_commit": "84ab9fe51df90c3d14d24a502c3f5c81b7a4e22c",
@@ -282,6 +295,19 @@
       "producer_commit": "49bffa48912e7e94ad3e51734c61b11097856d1d",
       "record_updated_at": "2026-11-17T08:05:24.818647+00:00",
       "sha256": "64fbb546063a8d42f3b2129cf8b84427bf8f074e057c130499c7c7153449e08f",
+      "supersedes": []
+    },
+    {
+      "authority": {
+        "candidate_only": true,
+        "may_promote": false
+      },
+      "corrects": [],
+      "ingestion_id": "TRUMPALITY-3c8ddfee8afb269d0cae",
+      "path": "datasets/exports/executive-rhetoric-ledger/TRUMPALITY-3c8ddfee8afb269d0cae.json",
+      "producer_commit": "4184746d62efe7240e418bf6465f24a9edec2afa",
+      "record_updated_at": "2026-12-01T08:06:44.880424+00:00",
+      "sha256": "0268fa2df6c18b855dd9ef1a7b569cd3083b3e33f7626e9cca7b618f054d4cb2",
       "supersedes": []
     },
     {
@@ -615,6 +641,19 @@
         "may_promote": false
       },
       "corrects": [],
+      "ingestion_id": "TRUMPALITY-96bfa3f5ba816b31bafe",
+      "path": "datasets/exports/executive-rhetoric-ledger/TRUMPALITY-96bfa3f5ba816b31bafe.json",
+      "producer_commit": "4184746d62efe7240e418bf6465f24a9edec2afa",
+      "record_updated_at": "2026-12-01T08:06:44.880153+00:00",
+      "sha256": "c4c7fac4f55a32e670429614a6294e829cf81269574f59c0daaed4d27c53d652",
+      "supersedes": []
+    },
+    {
+      "authority": {
+        "candidate_only": true,
+        "may_promote": false
+      },
+      "corrects": [],
       "ingestion_id": "TRUMPALITY-9955f7eec9d951693ebb",
       "path": "datasets/exports/executive-rhetoric-ledger/TRUMPALITY-9955f7eec9d951693ebb.json",
       "producer_commit": "b361508fa2f0417c2a5a254db41982b43c9896e4",
@@ -724,6 +763,19 @@
       "producer_commit": "a1a282199b97cf37aa147d6609abd34060a56041",
       "record_updated_at": "2026-11-10T08:05:49.061797+00:00",
       "sha256": "c1f2da67043915f3cc32addf03c3b9455521f31c40f381c9d7982c15629b78da",
+      "supersedes": []
+    },
+    {
+      "authority": {
+        "candidate_only": true,
+        "may_promote": false
+      },
+      "corrects": [],
+      "ingestion_id": "TRUMPALITY-bba27af997633d826fab",
+      "path": "datasets/exports/executive-rhetoric-ledger/TRUMPALITY-bba27af997633d826fab.json",
+      "producer_commit": "4184746d62efe7240e418bf6465f24a9edec2afa",
+      "record_updated_at": "2026-12-01T08:06:44.880277+00:00",
+      "sha256": "e1013e6614126f42eb2bb25567498eef0088988a91d284c998fbbf18e5be6cb8",
       "supersedes": []
     },
     {
@@ -867,6 +919,19 @@
       "producer_commit": "1d45b3fdfe4fdc1372bf62ac8e93de3968f992d6",
       "record_updated_at": "2026-10-23T13:00:43.596318+00:00",
       "sha256": "1f147f002de44863368676fc0cdc954068de9fdd14fd23e76fa1cde900eff49f",
+      "supersedes": []
+    },
+    {
+      "authority": {
+        "candidate_only": true,
+        "may_promote": false
+      },
+      "corrects": [],
+      "ingestion_id": "TRUMPALITY-e8065f5491cc8b25596e",
+      "path": "datasets/exports/executive-rhetoric-ledger/TRUMPALITY-e8065f5491cc8b25596e.json",
+      "producer_commit": "4184746d62efe7240e418bf6465f24a9edec2afa",
+      "record_updated_at": "2026-12-01T08:06:44.880002+00:00",
+      "sha256": "36d23c2ebb5be9c0b7283c8e5d6072d096d5adcdf4386d434bef125be83a6450",
       "supersedes": []
     },
     {
