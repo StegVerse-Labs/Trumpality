@@ -6,9 +6,9 @@
     "may_promote": false,
     "requires_ledger_review": true
   },
-  "generated_at": "2026-12-01T08:06:44.922923Z",
+  "generated_at": "2026-12-04T08:05:18.806058Z",
   "manifest_version": "1.0.0",
-  "producer_commit": "4184746d62efe7240e418bf6465f24a9edec2afa",
+  "producer_commit": "9caabe7bfd86d2a54856056caefeb3589f591acf",
   "producer_repository": "StegVerse-Labs/Trumpality",
   "records": [
     {
@@ -113,6 +113,32 @@
       "producer_commit": "559a46d2fd017a49a3fe1b0135a18afe4c385334",
       "record_updated_at": "2026-11-06T08:06:58.638311+00:00",
       "sha256": "f80e990700ac05bc232ecaf47855d6c0214c89c91c9829637108eba6b67b4bda",
+      "supersedes": []
+    },
+    {
+      "authority": {
+        "candidate_only": true,
+        "may_promote": false
+      },
+      "corrects": [],
+      "ingestion_id": "TRUMPALITY-0e8fbfdce2d1407f1d2e",
+      "path": "datasets/exports/executive-rhetoric-ledger/TRUMPALITY-0e8fbfdce2d1407f1d2e.json",
+      "producer_commit": "9caabe7bfd86d2a54856056caefeb3589f591acf",
+      "record_updated_at": "2026-12-04T08:05:18.766264+00:00",
+      "sha256": "ba551a9fe3abf1c6d7fd30cc658986993accc2900124557f97b6afda8d426d6f",
+      "supersedes": []
+    },
+    {
+      "authority": {
+        "candidate_only": true,
+        "may_promote": false
+      },
+      "corrects": [],
+      "ingestion_id": "TRUMPALITY-135ecc8ef032229fa4de",
+      "path": "datasets/exports/executive-rhetoric-ledger/TRUMPALITY-135ecc8ef032229fa4de.json",
+      "producer_commit": "9caabe7bfd86d2a54856056caefeb3589f591acf",
+      "record_updated_at": "2026-12-04T08:05:18.766035+00:00",
+      "sha256": "0d37757970b6516e6e6f525bdf4ca6ea571cf4a89fde755994d7a6e205b22118",
       "supersedes": []
     },
     {
@@ -537,6 +563,19 @@
         "may_promote": false
       },
       "corrects": [],
+      "ingestion_id": "TRUMPALITY-7982adcceb6d9238a03e",
+      "path": "datasets/exports/executive-rhetoric-ledger/TRUMPALITY-7982adcceb6d9238a03e.json",
+      "producer_commit": "9caabe7bfd86d2a54856056caefeb3589f591acf",
+      "record_updated_at": "2026-12-04T08:05:18.766666+00:00",
+      "sha256": "cbb12b2390c8a9dfd04f916a6d9d0d33627e61fa402aa2a3f2050a0e4b9b040b",
+      "supersedes": []
+    },
+    {
+      "authority": {
+        "candidate_only": true,
+        "may_promote": false
+      },
+      "corrects": [],
       "ingestion_id": "TRUMPALITY-7a6c8fc87c2b46032208",
       "path": "datasets/exports/executive-rhetoric-ledger/TRUMPALITY-7a6c8fc87c2b46032208.json",
       "producer_commit": "a20ada19cd1c27f28f69220fc44522f9dec519bd",
@@ -659,6 +698,19 @@
       "producer_commit": "b361508fa2f0417c2a5a254db41982b43c9896e4",
       "record_updated_at": "2026-10-16T12:54:01.038507+00:00",
       "sha256": "e397782ab80ce63e57d7fc50a8f2ab87592018aafee619aaa9329d67597f1d55",
+      "supersedes": []
+    },
+    {
+      "authority": {
+        "candidate_only": true,
+        "may_promote": false
+      },
+      "corrects": [],
+      "ingestion_id": "TRUMPALITY-9a507206df7ead1aa314",
+      "path": "datasets/exports/executive-rhetoric-ledger/TRUMPALITY-9a507206df7ead1aa314.json",
+      "producer_commit": "9caabe7bfd86d2a54856056caefeb3589f591acf",
+      "record_updated_at": "2026-12-04T08:05:18.766411+00:00",
+      "sha256": "b83f8b7366b45586dcf9a1c7f31863b501511ae6919356b2620662dcd42f12fd",
       "supersedes": []
     },
     {
@@ -984,6 +1036,19 @@
       "producer_commit": "91e2e56284583b99bb71f4463f6d895a9ea8a8e3",
       "record_updated_at": "2026-11-24T08:06:49.540001+00:00",
       "sha256": "346b865f7948536dac2d901386c89894b56a88a30e20c319cc3e81cf6da6a68e",
+      "supersedes": []
+    },
+    {
+      "authority": {
+        "candidate_only": true,
+        "may_promote": false
+      },
+      "corrects": [],
+      "ingestion_id": "TRUMPALITY-fa5248d369276e24f5a5",
+      "path": "datasets/exports/executive-rhetoric-ledger/TRUMPALITY-fa5248d369276e24f5a5.json",
+      "producer_commit": "9caabe7bfd86d2a54856056caefeb3589f591acf",
+      "record_updated_at": "2026-12-04T08:05:18.766537+00:00",
+      "sha256": "bf804c88004996474af827b86b0d1cfde6aa4e5cafa65fb5798c072918e414de",
       "supersedes": []
     }
   ]
