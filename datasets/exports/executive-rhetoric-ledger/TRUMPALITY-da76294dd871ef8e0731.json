@@ -1,0 +1,34 @@
+{
+  "admissibility_request": "context-only",
+  "claimed_use": "context-only",
+  "content_summary": "Live news, investigations, opinion, photos and video by the journalists of The New York Times from more than 150 countries around the world. Subscribe for coverage of U.S. and international news, politics, business, technology, science, health, arts, sports and more.",
+  "ingestion_date": "2026-12-15T08:05:39.227164+00:00",
+  "ingestion_id": "TRUMPALITY-da76294dd871ef8e0731",
+  "ledger_relevance": "Candidate contextual source concerning the monitored public figure; no claim, action, causation, or influence relationship is asserted by this export.",
+  "notes": "native_record_id=b44b02fa-f605-4ac6-adda-39030ccda7c4; native_category=source_candidate; native_verification=secondary_report; export does not confer evidentiary standing",
+  "object_class": "source_receipt",
+  "producer_commit": "34112dd4a3d080f78f095a7aabcc54ab8ff3181f",
+  "producer_path": "data/processed/records.sqlite#records/b44b02fa-f605-4ac6-adda-39030ccda7c4",
+  "producer_repo": "StegVerse-Labs/Trumpality",
+  "related_topic_id": "donald-j-trump-general",
+  "related_topic_name": "Donald J. Trump \u2014 general monitored sources",
+  "review_status": "pending",
+  "source_receipts": [
+    {
+      "access_date": "2026-12-15T08:05:37.914822+00:00",
+      "admissibility_use": "admissible-for-context-only",
+      "archive_url": "",
+      "confidence": "high",
+      "evidence_role": "context-only-source",
+      "institutional_proximity": "unknown-proximity",
+      "notes": "Native Trumpality source candidate. Source role, institutional proximity, claim relationship, and factual use require independent ledger review.",
+      "publication_date": "",
+      "red_flags": [],
+      "source_id": "trumpality:b44b02fa-f605-4ac6-adda-39030ccda7c4",
+      "source_type": "unknown-source-type",
+      "title": "The New York Times - Breaking News, US News, World News and Videos",
+      "url": "https://www.nytimes.com/",
+      "verification_status": "unverified"
+    }
+  ]
+}
