@@ -100,7 +100,7 @@
         "contents": "write"
       },
       "reason": "KEEP_EXISTING_SURFACE_UNCHANGED (documented exception, destination-owned writer): contents: write; scripts/erl_research_agent.py names it as RETRY_ENTRYPOINT (owning goal StegVerse-Labs/Trumpality#8). Receipt-ledger segmentation/recovery cure PR #23 updates the body while preserving the existing schedule/workflow_dispatch triggers.",
-      "verbatim_sha256": "0a81b3aad652cf6026ac371e6c8c10eca2f8cd014fdd77aef443880bdb60bca2",
+      "verbatim_sha256": "3384cde4dae4103ed06d79eac62acac37f3e7d02155467a1739720cd8717ed84",
       "exception": {
         "lifecycle": "destination-owned writer (contents: write)",
         "justification": "KEEP_EXISTING_SURFACE_UNCHANGED (documented exception, destination-owned writer): contents: write; scripts/erl_research_agent.py names it as RETRY_ENTRYPOINT (owning goal StegVerse-Labs/Trumpality#8). Receipt-ledger segmentation/recovery cure PR #23 updates the body while preserving the existing schedule/workflow_dispatch triggers.",
@@ -183,4 +183,3 @@
     "next_attempt": "the next pull request touching .github/workflows/ or those contracts"
   }
 }
-

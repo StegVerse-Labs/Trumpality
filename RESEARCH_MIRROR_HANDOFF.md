@@ -55,6 +55,9 @@ Scope: ERL multi-trajectory research acquisition extension only. This handoff do
 
 Validated: ACTIVE searched, SATURATED excluded, supporting/contrary leads preserved, null result preserved, duplicate link collapsed, ERL intake PASS, native Trumpality sentinel unchanged, native/evaluation mutation false, TV/TVC credential authority, GitHub token authority NONE, authority effect NONE.
 
+## Persist-step correction (2026-12-25)
+PR #23 moved the receipts into the directory `research/research_receipts/`, but its persist step staged only regular files (`[ -f ]`). When a cycle appends to the last segment, the unstaged change makes `git pull --rebase` refuse and the run fails with nothing published. When a cycle only creates a new segment, the run ends green and the receipts are left out. The step now stages the directory and retries a lost push race. The deterministic test runs the workflow's own persist step against a local remote.
+
 ## Integration
 - central ERL registry promotion is the remaining cross-repository integration write
 - only reviewed ERL projections may alter governed Trumpality current-state evaluation material
