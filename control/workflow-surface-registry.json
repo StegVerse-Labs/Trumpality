@@ -99,11 +99,11 @@
       "permissions": {
         "contents": "write"
       },
-      "reason": "KEEP_EXISTING_SURFACE_UNCHANGED (documented exception, destination-owned writer): contents: write; scripts/erl_research_agent.py L17 names it as RETRY_ENTRYPOINT (owning goal StegVerse-Labs/Trumpality#8); green through 2026-10-25. Existing triggers byte-unchanged.",
-      "verbatim_sha256": "2ba339dcf3ec9c4d7960795d8f0ad7c3c94b85a10e6a7192e3d7df4c1a3e8e88",
+      "reason": "KEEP_EXISTING_SURFACE_UNCHANGED (documented exception, destination-owned writer): contents: write; scripts/erl_research_agent.py names it as RETRY_ENTRYPOINT (owning goal StegVerse-Labs/Trumpality#8). Receipt-ledger segmentation/recovery cure PR #23 updates the body while preserving the existing schedule/workflow_dispatch triggers.",
+      "verbatim_sha256": "fab47bd2c0cc0077ad38d28e299dacb861b46929160c6e77d24dfa1bf9dafc58",
       "exception": {
         "lifecycle": "destination-owned writer (contents: write)",
-        "justification": "KEEP_EXISTING_SURFACE_UNCHANGED (documented exception, destination-owned writer): contents: write; scripts/erl_research_agent.py L17 names it as RETRY_ENTRYPOINT (owning goal StegVerse-Labs/Trumpality#8); green through 2026-10-25. Existing triggers byte-unchanged.",
+        "justification": "KEEP_EXISTING_SURFACE_UNCHANGED (documented exception, destination-owned writer): contents: write; scripts/erl_research_agent.py names it as RETRY_ENTRYPOINT (owning goal StegVerse-Labs/Trumpality#8). Receipt-ledger segmentation/recovery cure PR #23 updates the body while preserving the existing schedule/workflow_dispatch triggers.",
         "within_exception_ceiling": true
       }
     },

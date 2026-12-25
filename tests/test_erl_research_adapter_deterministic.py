@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import importlib.util,hashlib,json,pathlib,sys,tempfile
+import importlib.util,hashlib,json,os,pathlib,subprocess,sys,tempfile,textwrap
 from unittest import mock
 ROOT=pathlib.Path(__file__).resolve().parents[1]; ADAPTER=ROOT/'scripts'/'erl_research_agent.py'; REPOSITORY='StegVerse-Labs/Trumpality'
 ACTIONABLE=('failure_code','failed_predicate','required_evidence_or_repair','retry_entrypoint','owning_existing_goal','next_attempt')
@@ -11,8 +11,47 @@ def load_adapter():
     spec=importlib.util.spec_from_file_location('erl_research_agent',ADAPTER); module=importlib.util.module_from_spec(spec); assert spec and spec.loader; spec.loader.exec_module(module); return module
 def read_jsonl(path): return [json.loads(x) for x in path.read_text(encoding='utf-8').splitlines() if x.strip()]
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+def persist_script():
+    text=(ROOT/'.github/workflows/erl-active-research.yml').read_text(encoding='utf-8')
+    step=text.split('- name: Persist acquisition receipts and transition dispositions',1)[1].split('- name:',1)[0]
+    return textwrap.dedent(step.split('run: |\n',1)[1])
+def check_persist_step_publishes_receipts():
+    # Runs the workflow's own persist step against a local remote. Receipts live in a
+    # directory; leaving it unstaged either blocks the rebase or drops the receipts silently.
+    with tempfile.TemporaryDirectory() as d:
+        root=pathlib.Path(d); remote=root/'remote.git'; work=root/'work'
+        env={**os.environ,'GITHUB_REF_NAME':'main','HOME':d,'GIT_CONFIG_NOSYSTEM':'1'}
+        def git(*a,cwd=work): return subprocess.run(['git',*a],cwd=cwd,env=env,check=True,capture_output=True,text=True).stdout
+        git('init','-q','--bare','-b','main',str(remote),cwd=root); git('clone','-q',str(remote),str(work),cwd=root)
+        git('config','user.name','fixture'); git('config','user.email','fixture@example.invalid'); git('checkout','-q','-B','main')
+        seg=work/'research/research_receipts'; seg.mkdir(parents=True)
+        (seg/'research_receipts-000000.jsonl').write_text('{"receipt_id":"R0"}\n'); (work/'research/source_candidates.jsonl').write_text('')
+        git('add','-A'); git('commit','-qm','base'); git('push','-q','origin','main')
+        with (seg/'research_receipts-000000.jsonl').open('a') as f: f.write('{"receipt_id":"R1"}\n')
+        (seg/'research_receipts-000001.jsonl').write_text('{"receipt_id":"R2"}\n')
+        (work/'research/source_candidates.jsonl').write_text('{"candidate_id":"C1"}\n')
+        subprocess.run(['bash','-e','-c',persist_script()],cwd=work,env=env,check=True,capture_output=True,text=True)
+        assert git('status','--porcelain')=='', 'the persist step left research data uncommitted'
+        assert git('show','main:research/research_receipts/research_receipts-000000.jsonl',cwd=remote).count('\n')==2
+        assert 'R2' in git('show','main:research/research_receipts/research_receipts-000001.jsonl',cwd=remote)
 def main():
+    check_persist_step_publishes_receipts()
     adapter=load_adapter(); adapter.HOST_SPACING=0; adapter.RETRY_DELAY=0
+    # Segments are one logical append-only stream. Completed segments remain
+    # byte exact; only the final segment may grow, and it rotates before bound.
+    with tempfile.TemporaryDirectory() as segment_dir:
+        sb=pathlib.Path(segment_dir); sd=sb/'research/research_receipts'; sd.mkdir(parents=True)
+        first=(json.dumps({'receipt_id':'one'},sort_keys=True)+'\n').encode()
+        (sd/'research_receipts-000000.jsonl').write_bytes(first)
+        adapter.RECEIPT_SEGMENT_BYTES=len(first)+1
+        adapter.append_receipt(sb,{'receipt_id':'two'},False)
+        paths=adapter.receipt_paths(sb)
+        assert [p.name for p in paths]==['research_receipts-000000.jsonl','research_receipts-000001.jsonl']
+        assert paths[0].read_bytes()==first, 'completed segment bytes must remain immutable'
+        logical=b''.join(p.read_bytes() for p in paths)
+        assert adapter.receipt_count(sb)==2 and len(adapter.read_receipts(sb))==2
+        assert adapter.receipt_sha(sb)==hashlib.sha256(logical).hexdigest()
+    adapter.RECEIPT_SEGMENT_BYTES=90*1024*1024
     canonical=json.loads((ROOT/'research/frontier.json').read_text(encoding='utf-8'))
     assert len([t for t in canonical['trajectories'] if t['state']=='ACTIVE'])==12
     with tempfile.TemporaryDirectory() as canonical_dir:
@@ -137,6 +176,7 @@ def main():
         (sb/'data/sources/sources_whitelist.csv').write_text('name,type,url,authority_class\nnews,rss,https://fixture.local/news.xml,major-outlet\n')
         with mock.patch.object(adapter.urllib.request,'urlopen',return_value=FakeResponse(summary_feed)), mock.patch.object(sys,'argv',[str(ADAPTER),'--base',str(sb)]): adapter.main()
         assert [x['source_title'] for x in read_jsonl(sb/'research/source_candidates.jsonl')]==['Energy talks stall']
-        print(json.dumps({'status':'PASS','repository':REPOSITORY,'active_trajectory_requests':1,'saturated_trajectory_requests':0,'candidates':2,'receipts':2,'supporting_and_contrary_leads_preserved':True,'null_result_preserved':True,'duplicate_links_collapsed':True,'native_state_unchanged':True,'actionable_non_allow_dispositions':True,'allow_transitions_chained':True,'github_token_authority':'NONE','credential_authority':'TV/TVC','authority_effect':'NONE'},sort_keys=True))
+        print(json.dumps({'status':'PASS','repository':REPOSITORY,'active_trajectory_requests':1,'saturated_trajectory_requests':0,'candidates':2,'receipts':2,'supporting_and_contrary_leads_preserved':True,'null_result_preserved':True,'duplicate_links_collapsed':True,'native_state_unchanged':True,'persist_step_publishes_receipts':True,'actionable_non_allow_dispositions':True,'allow_transitions_chained':True,'github_token_authority':'NONE','credential_authority':'TV/TVC','authority_effect':'NONE'},sort_keys=True))
     return 0
 if __name__=='__main__': raise SystemExit(main())
+
