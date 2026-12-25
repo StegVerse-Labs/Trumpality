@@ -107,12 +107,8 @@ jobs:
           else
             git commit -m 'research: persist active ERL acquisition cycle'
             # Only this workflow writes research/*; integrate other writers' commits before pushing.
-            for attempt in 1 2 3; do
-              if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then break; fi
-              git rebase --abort 2>/dev/null || true
-              if [ "$attempt" -eq 3 ]; then exit 1; fi
-              sleep $((attempt * 3))
-            done
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
 
       - name: Upload cycle artifact
